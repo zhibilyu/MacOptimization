@@ -1,69 +1,69 @@
-# MyMacSwissArmyknife
+# MacOptimization
 
-MyMacSwissArmyknife is a native macOS host that collects several small system
-utilities behind one menu-bar icon and one settings window.
+<img align="right" width="88" alt="MacOptimization 应用图标" src="Sources/App/Assets.xcassets/AppIcon.appiconset/icon_128x128.png">
 
-## Modules
+MacOptimization 是一款原生 macOS 菜单栏工具。你可以让鼠标和触控板使用不同的滚动方向，随时查看网速，在访达里新建文件，或找回刚才复制的内容。各项功能都可以单独开关。
 
-- **ScrollReverser**, adapted from
-  [pilotmoon/scroll-reverser](https://github.com/pilotmoon/scroll-reverser).
-  It reverses mouse and trackpad scrolling independently.
-- **ResourceMonitor**, adapted from
-  [lwtdzh/NetSpeedMonitor](https://github.com/lwtdzh/NetSpeedMonitor).
-  It displays network, disk, CPU, and memory activity in the menu bar or a
-  floating panel.
-- **RightClickMenu**, a configurable Finder extension with Open With, New
-  Files, and Open Terminal Here commands.
-- **ClipyEnhanced**, integrated from
-  [lwtdzh/clipy-enhanced](https://github.com/lwtdzh/clipy-enhanced). It provides
-  clipboard history, snippets, format-specific paste choices, previews, and
-  global keyboard shortcuts.
-- **AppBlocker**, which immediately terminates applications selected in its
-  block list.
+本项目派生自 [lwtdzh/MyMacSwissArmyknife](https://github.com/lwtdzh/MyMacSwissArmyknife)。目前，应用和 Xcode 工程仍使用原名 `MyMacSwissArmyknife`。
 
-The host owns module enablement, login startup, settings, health reporting, and
-the main status menu. Enabling a module adds a checkmark to its menu item.
+## 功能一览
 
-ClipyEnhanced keeps its clipboard database, monitoring, paste behavior,
-snippets, and hotkeys in a bundled helper. When it is enabled, moving the
-pointer over its checked first-level item opens its clipboard menu as a native
-submenu. Disabling it stops the helper and removes that submenu. The
-standalone ClipyEnhanced status icon, Preferences item, login setting, and Quit
-item are omitted because the host now owns those functions.
+| 功能 | 设置页 | 可以做什么 |
+| --- | --- | --- |
+| 滚动方向 | ScrollReverser | 分别设置鼠标和触控板的滚动方向，调整滚动步长。 |
+| 资源监控 | ResourceMonitor | 在菜单栏或悬浮窗查看网速、磁盘读写、CPU 和内存占用，自选指标、单位和刷新间隔。 |
+| 访达右键菜单 | RightClickMenu | 用指定应用打开文件，在当前目录打开终端，或按模板新建文件。 |
+| 剪贴板 | ClipyEnhanced | 浏览和预览复制历史，按格式粘贴，保存常用片段，设置快捷键和排除的应用。 |
+| 应用拦截 | AppBlocker | 启用后，清单中选定的应用会被强制退出。未保存的内容可能丢失。 |
 
-## Settings
+菜单栏还提供 **Keep Awake**（保持唤醒）和 **Turn Off Display**（关闭显示器）。前者可以阻止 Mac 因空闲而睡眠，还可以同时阻止自动锁屏。
 
-The settings window has one tab per module:
+## 第一次使用
 
-- General: whether the settings window opens automatically when the host starts.
-- ScrollReverser: direction, device selection, scroll step size, and permission
-  setup.
-- ResourceMonitor: presentation mode, visible metrics, units, and refresh
-  interval.
-- RightClickMenu: Open With applications, New Files templates, Finder
-  extension management, and Open Terminal Here.
-- ClipyEnhanced: clipboard limits and behavior, stored data types, menu
-  presentation, excluded applications, modifier actions, screenshots, and
-  keyboard shortcuts.
-- AppBlocker: blocked applications and module startup behavior.
+1. 打开 `MyMacSwissArmyknife.app`。应用默认在后台运行，点击屏幕顶部菜单栏里的扳手和螺丝刀图标，选择 **Open Settings**。
+2. 切换到需要的功能页，打开 **Enabled**。菜单项旁的勾号表示该功能已启用。想在每次启动时看到设置窗口，可以在 **General** 中勾选 **Show settings when app starts**。
+3. 按需开启 **Start at login**。这会同时启用该功能，并将主应用注册为登录项。关闭功能也会取消它的登录启动设置。
 
-ClipyEnhanced retains its Main Menu, History, Snippets, Clear History, and
-per-snippet-folder shortcuts. The host settings tab edits the four global
-shortcuts. The existing snippet editor remains available for folder contents,
-import/export, enablement, ordering, and folder-specific shortcuts.
+同一次开机期间，退出再打开应用会保留各项开关的状态。重启 Mac 后，只有勾选了 **Start at login** 的模块会自动启用。
 
-## Build
+### 常用操作
 
-Requirements:
+- **新建文件**　先在 RightClickMenu 设置页管理访达扩展、常用应用和模板。内置模板支持无扩展名文件、TXT、DOCX、XLSX、PPTX 和 Markdown。
+- **查看剪贴板历史**　将指针移到已启用的 ClipyEnhanced 菜单项上即可展开子菜单。设置页可调整历史条数、保存的数据类型、截图选项、修饰键行为，以及主菜单、历史、片段和清空历史的快捷键。片段编辑器支持导入、导出、排序和文件夹快捷键。
 
-- macOS 13.5 or later
-- Xcode
-- [XcodeGen](https://github.com/yonaskolb/XcodeGen)
+### 系统权限
+
+滚动方向控制需要“辅助功能”和“输入监控”权限，剪贴板自动粘贴需要“辅助功能”权限。启用相关功能时，按提示前往 **系统设置 → 隐私与安全性**，为主应用授权。
+
+## 从源码构建
+
+需要 macOS 13.5 或更高版本、完整的 Xcode 和 [XcodeGen](https://github.com/yonaskolb/XcodeGen)。首次使用 Xcode 时，先打开它完成初始化。如果已安装 Homebrew，可以运行 `brew install xcodegen` 安装 XcodeGen。
+
+### 构建并运行
+
+在仓库根目录打开终端，依次运行以下命令。第一条命令会生成工程、运行测试并构建 Release 版本。确认测试通过后，再执行第二条命令打开应用。
+
+```bash
+./Scripts/test-all.sh
+open Build/Release/MyMacSwissArmyknife.app
+```
+
+[验证脚本](Scripts/test-all.sh) 会测试 ClipyEnhanced、ResourceMonitor 和主应用，检查嵌入的可执行文件、应用标识符、处理器架构、访达扩展元数据及代码签名。构建结果位于 `Build/Release/MyMacSwissArmyknife.app`。
+
+### 在 Xcode 中开发
+
+如果要调试代码，可以在仓库根目录先生成两个工程，再打开主工程。
 
 ```bash
 xcodegen generate --spec Upstream/ResourceMonitor/project.yml \
   --project Upstream/ResourceMonitor
 xcodegen generate
+open MyMacSwissArmyknife.xcodeproj
+```
+
+在 Xcode 中选择 `MyMacSwissArmyknife` 方案和 `My Mac` 运行目标。按 `⌘R` 运行，按 `⌘U` 测试。也可以用命令行运行主应用测试。
+
+```bash
 xcodebuild \
   -project MyMacSwissArmyknife.xcodeproj \
   -scheme MyMacSwissArmyknife \
@@ -71,62 +71,18 @@ xcodebuild \
   test
 ```
 
-The host build phase compiles and embeds ResourceMonitor and ClipyEnhanced in
-`MyMacSwissArmyknife.app/Contents/Helpers`. Both helpers are built as universal
-`arm64`/`x86_64` applications. ScrollReverser's event-tap logic is compiled
-directly into the host.
+### 工程结构与签名
 
-RightClickMenu is embedded as a Finder Sync extension. Its Open With
-applications and New Files templates can be added or removed from the host
-settings. The built-in templates create extensionless, TXT, DOCX, XLSX, PPTX,
-and Markdown files.
+主应用统一管理设置、登录启动、菜单和各模块的运行状态。ScrollReverser 的事件监听逻辑直接编入主应用，RightClickMenu 作为 Finder Sync 扩展嵌入。ResourceMonitor 和 ClipyEnhanced 则作为支持 `arm64` 和 `x86_64` 的辅助应用，放在 `MyMacSwissArmyknife.app/Contents/Helpers` 中。
 
-Run the complete Debug/Release validation and publish a ready-to-run app:
+ClipyEnhanced 的辅助应用负责剪贴板数据库、监听、粘贴、片段和快捷键。关闭该模块后，主应用会停止辅助进程并移除子菜单。
 
-```bash
-./Scripts/test-all.sh
-open Build/Release/MyMacSwissArmyknife.app
-```
+如需在 Xcode 外使用登录启动功能，请将应用移至 `/Applications/MyMacSwissArmyknife.app`。更新时保持安装路径和应用标识符一致，有助于减少重复授权。让 macOS 持续识别同一签名身份还需要稳定的签名证书。原项目的分发说明要求使用 Developer ID 签名。
 
-The validation script:
+## 项目来源与许可
 
-- runs the ClipyEnhanced bridge tests;
-- builds ResourceMonitor in Debug and Release and runs its tests;
-- runs the host unit and integration tests;
-- builds the universal Release application;
-- verifies all embedded executables, bundle identifiers, architectures, Finder
-  extension metadata, and signatures; and
-- publishes the checked application at
-  `Build/Release/MyMacSwissArmyknife.app`.
+感谢原作者 [lwtdzh](https://github.com/lwtdzh) 和以下项目的贡献者。各组件的许可与授权分别列于下方。
 
-## Permissions
-
-When ScrollReverser is enabled, the host requests Accessibility and Input
-Monitoring access. ClipyEnhanced automatic paste also uses the host's
-Accessibility permission. macOS requires the user to approve these permissions
-in System Settings.
-
-For login startup to work outside Xcode, move the built app to `/Applications`.
-A Developer ID signing identity is required before distributing the app.
-Keeping the same bundle identifiers and installing at
-`/Applications/MyMacSwissArmyknife.app` minimizes permission churn during local
-updates. A stable certificate is still required for macOS to treat rebuilt
-versions as the same signed code identity.
-
-## Startup Semantics
-
-- The host starts in the background without opening Settings by default.
-- The General tab can opt in to showing Settings after every launch.
-- Enabling a module starts it and keeps it running.
-- Disabling a module stops it and clears its login-startup setting.
-- Selecting **Start at login** enables the module and registers the host as a
-  macOS login item.
-- On a new system boot, only modules marked **Start at login** remain enabled.
-- During the same boot session, relaunching the host preserves enabled state.
-
-## Licensing
-
-ScrollReverser is Apache-2.0 licensed; its license and notice remain in its
-upstream directory. ResourceMonitor is integrated with authorization from its
-owner and original author, lwtdzh. ClipyEnhanced is MIT licensed; its license
-and the ClipMenu license remain in `Upstream/ClipyEnhanced`.
+- **ScrollReverser** 改编自 [pilotmoon/scroll-reverser](https://github.com/pilotmoon/scroll-reverser)，采用 Apache-2.0 许可。仓库保留了[许可证](Upstream/ScrollReverser/LICENSE)和[声明](Upstream/ScrollReverser/NOTICE)。
+- **ResourceMonitor** 改编自 [lwtdzh/NetSpeedMonitor](https://github.com/lwtdzh/NetSpeedMonitor)。原项目说明，该组件的集成已获其所有者和原作者 lwtdzh 授权。
+- **ClipyEnhanced** 集成自 [lwtdzh/clipy-enhanced](https://github.com/lwtdzh/clipy-enhanced)，采用 MIT 许可。仓库保留了 [ClipyEnhanced 许可证](Upstream/ClipyEnhanced/LICENSE)和 [ClipMenu 许可证](Upstream/ClipyEnhanced/LICENSE_CLIPMENU)。
